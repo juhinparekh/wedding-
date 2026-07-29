@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shreya & Parth | We're Getting Married</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Marcellus&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ivory:#FBF6EF;
+    --ivory-deep:#F3EADD;
+    --maroon:#5E1B25;
+    --maroon-deep:#3E0F17;
+    --gold:#C6A15B;
+    --gold-light:#F4E5BE;
+    --gold-soft:#E4D2A8;
+    --ink:#2B2420;
+    --line: rgba(94,27,37,0.18);
+    --gold-gradient: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Poppins', sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3, .script{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+  }
+
+  /* ---------- Luxury Shimmer Gold Text Effect ---------- */
+  .gold-shimmer {
+    background: var(--gold-gradient);
+    background-size: 200% auto;
+    color: #000;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s linear infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .eyebrow{
+    font-family:'Marcellus', serif;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:0.75rem;
+    color:var(--maroon);
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  /* ---------- Ornamental divider ---------- */
+  .ornament{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin:36px 0;
+    color:var(--gold);
+  }
+  .ornament svg{width:28px;height:28px;flex-shrink:0;filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));}
+  .ornament .rule{
+    height:1px;
+    width:90px;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* ---------- Floating Petals Animation Canvas ---------- */
+  #petal-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 99;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 6vw;
+    background:rgba(251,246,239,0);
+    transition:all .4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  nav.scrolled{
+    background:rgba(251,246,239,0.85);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    padding:14px 6vw;
+    box-shadow:0 8px 32px rgba(62,15,23,0.08);
+  }
+  .brand{
+    font-family:'Cinzel Decorative', serif;
+    font-size:1.3rem;
+    color:var(--maroon-deep);
+    letter-spacing:0.05em;
+  }
+  .brand em{font-style:italic;color:var(--gold);}
+  .navlinks{display:flex;gap:34px;}
+  .navlinks a{
+    font-family:'Marcellus', serif;
+    font-size:0.75rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--maroon-deep);
+    position:relative;
+    padding-bottom:4px;
+    transition: color 0.3s ease;
+  }
+  .navlinks a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--gold-gradient); transition:width .3s ease;
+  }
+  .navlinks a:hover{color:var(--gold);}
+  .navlinks a:hover::after{width:100%;}
+  .navburger{display:none;font-size:1.4rem;color:var(--maroon-deep);cursor:pointer;background:none;border:none;}
+
+  @media (max-width:800px){
+    .navlinks{display:none;}
+    .navburger{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    min-height:calc(100vh - 72px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:#fff;
+    overflow:hidden;
+    padding:0 20px;
+  }
+  .hero-bg{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(180deg, rgba(30,7,11,0.6) 0%, rgba(46,12,18,0.75) 58%, rgba(30,7,11,0.95) 100%),
+      url('p11.JPG');
+    background-size:cover;
+    background-position:center top;
+    transform:scale(1.05);
+    animation:heroZoom 20s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom{
+    from{transform:scale(1.05) translateY(0);}
+    to{transform:scale(1.15) translateY(-10px);}
+  }
+  .hero-content{position:relative;z-index:2;padding:0 20px;}
+  
+  .welcome-line {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2rem, 4.5vw, 3.8rem);
+    color: var(--gold-light);
+    text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    margin-bottom: -10px;
+    display: block;
+    animation: fadeInDown 1.2s ease forwards;
+  }
+
+  .hero .eyebrow{
+    color:var(--gold-soft);
+    letter-spacing: 0.4em;
+    font-size: 0.8rem;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  }
+  .hero h1{
+    font-size:clamp(3.5rem, 10vw, 7.5rem);
+    font-style:italic;
+    line-height:0.95;
+    margin:14px 0 22px;
+    text-shadow:0 6px 35px rgba(0,0,0,0.4);
+  }
+  .hero .amp{
+    font-family:'Great Vibes', cursive; 
+    font-style:normal;
+    color: var(--gold-light);
+    padding: 0 10px;
+  }
+  .hero-sub{
+    font-family:'Marcellus', serif;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    font-size:0.9rem;
+    color:#fff;
+    opacity:0.92;
+  }
+  .hero-date{
+    margin-top:28px;
+    font-family:'Marcellus', serif;
+    font-size:1.05rem;
+    letter-spacing:0.2em;
+    border: 1px solid rgba(228,210,168,0.4);
+    background: rgba(62,15,23,0.3);
+    backdrop-filter: blur(6px);
+    border-radius: 50px;
+    padding:12px 36px;
+    display:inline-block;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    transition: all 0.4s ease;
+  }
+  .hero-date:hover {
+    border-color: var(--gold);
+    box-shadow: 0 8px 30px rgba(198,161,91,0.4);
+    transform: translateY(-2px);
+  }
+
+  .scrolldown{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+    z-index:2; color:var(--gold-soft); font-size:1.5rem; opacity:0.85;
+    animation:bob 2.2s ease-in-out infinite;
+    cursor: pointer;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,12px);}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:120px 6vw;position:relative;}
+  .section-head{text-align:center;max-width:750px;margin:0 auto 60px;}
+  .section-head h2{
+    font-size:clamp(2.4rem,4.5vw,3.6rem);
+    color:var(--maroon-deep);
+    font-style:italic;
+  }
+  .section-head p{margin-top:16px;font-size:1rem;line-height:1.9;color:#5a4f45;}
+
+  /* ---------- STORY ---------- */
+  .story{background:var(--ivory);}
+  .story-wrap{
+    max-width:1100px;margin:0 auto;
+    display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center;
+  }
+  .story-img{
+    position:relative;
+    aspect-ratio:4/5;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 30px 60px -15px rgba(94,27,37,0.3);
+    min-height:360px;
+  }
+  .story-img img{
+    width:100%;height:100%;object-fit:cover;
+    transition: transform 0.8s ease;
+  }
+  .story-img:hover img { transform: scale(1.05); }
+  .story-img::after{
+    content:'';position:absolute;inset:14px;
+    border:1px solid rgba(255,255,255,0.7);
+    border-radius:4px;
+    pointer-events:none;
+  }
+  .story-text h2{font-size:clamp(2.2rem,3.5vw,3rem);color:var(--maroon-deep);font-style:italic;margin-bottom:20px;line-height:1.2;}
+  .story-text p{line-height:2;color:#5a4f45;margin-bottom:16px;font-size:1rem;}
+  .signature-line{font-family:'Great Vibes',cursive;font-size:2rem;color:var(--maroon);margin-top:24px;}
+
+  @media (max-width:850px){
+    .story-wrap{grid-template-columns:1fr;gap:36px;}
+  }
+
+  /* ---------- TIMELINE / EVENTS ---------- */
+  .events{
+    background: linear-gradient(180deg, var(--maroon-deep) 0%, #2A0A10 100%);
+    color:var(--ivory);
+  }
+  .events .section-head h2{color:#fff;}
+  .events .section-head p{color:var(--gold-soft);}
+  .timeline{max-width:900px;margin:0 auto;position:relative;}
+  .timeline::before{
+    content:'';position:absolute;left:24px;top:0;bottom:0;width:2px;
+    background:linear-gradient(180deg, transparent, var(--gold) 8%, var(--gold) 92%, transparent);
+  }
+  @media(min-width:800px){
+    .timeline::before{left:50%;transform:translateX(-50%);}
+  }
+  .event{
+    position:relative;
+    display:grid;
+    grid-template-columns:48px 1fr;
+    gap:26px;
+    margin-bottom:56px;
+  }
+  @media(min-width:800px){
+    .event{grid-template-columns:1fr 48px 1fr;}
+    .event:nth-child(even) .event-card{grid-column:1;text-align:right;}
+    .event:nth-child(even) .event-num{grid-column:2;}
+    .event:nth-child(even) .event-spacer{grid-column:3;}
+    .event:nth-child(odd) .event-spacer{grid-column:1;}
+    .event:nth-child(odd) .event-num{grid-column:2;}
+    .event:nth-child(odd) .event-card{grid-column:3;}
+  }
+
+  @media (max-width:800px) {
+    .timeline::before { left: 18px; }
+    .event {
+      grid-template-columns: 48px 1fr;
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+    .event-spacer { display: none; }
+    .event-card {
+      padding: 24px 22px;
+      border-radius: 12px;
+    }
+    .event-num {
+      width: 44px;
+      height: 44px;
+      font-size: 0.78rem;
+      justify-self: flex-start;
+    }
+    .event-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+    .event-card p {
+      font-size: 0.95rem;
+      line-height: 1.9;
+    }
+  }
+  .event-num{
+    width:48px;height:48px;border-radius:50%;
+    background:var(--maroon-deep);
+    border:2px solid var(--gold);
+    color:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Marcellus',serif;font-size:0.9rem;
+    font-weight: 600;
+    z-index:1;
+    box-shadow: 0 0 15px rgba(198,161,91,0.3);
+  }
+  .event-card{
+    background:rgba(255,255,255,0.03);
+    backdrop-filter: blur(10px);
+    border:1px solid rgba(198,161,91,0.3);
+    padding:30px 34px;
+    border-radius:12px;
+    transition: all 0.4s ease;
+  }
+  .event-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    background:rgba(255,255,255,0.06);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+  }
+  .event-card h3{font-style:italic;font-size:1.8rem;color:#fff;margin-bottom:8px;}
+  .event-meta{
+    font-family:'Marcellus',serif;
+    font-size:0.78rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:12px;
+  }
+  .event-card p{color:var(--gold-soft);font-size:0.95rem;line-height:1.8;}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{background:var(--ivory-deep);}
+  .grid{
+    max-width:1200px;margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:230px;
+    gap:16px;
+  }
+  .grid figure{
+    overflow:hidden;
+    border-radius:8px;
+    position:relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  }
+  .grid figure img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease, filter .7s ease;}
+  .grid figure:hover img{transform:scale(1.08); filter: brightness(1.05);}
+  .grid figure:nth-child(1){grid-column:span 2;grid-row:span 2;}
+  .grid figure:nth-child(4){grid-column:span 2;}
+  .grid figure:nth-child(6){grid-column:span 2;grid-row:span 2;}
+  @media(max-width:1000px){
+    .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto;}
+    .grid figure{min-height:230px;}
+    .grid figure:nth-child(1), .grid figure:nth-child(4), .grid figure:nth-child(6){grid-column:auto;grid-row:auto;}
+  }
+  @media(max-width:900px){
+    section{padding:90px 5vw;}
+    .section-head{margin-bottom:50px;}
+    .story-wrap{grid-template-columns:1fr;gap:34px;}
+    .timeline{max-width:100%;padding-left:0;}
+    .timeline::before{left:14px;}
+  }
+  @media(max-width:850px){
+    .navlinks{
+      position:absolute;
+      top:72px;
+      right:18px;
+      left:18px;
+      flex-direction:column;
+      gap:16px;
+      padding:18px 20px;
+      background:rgba(251,246,239,0.98);
+      border-radius:16px;
+      box-shadow:0 18px 40px rgba(0,0,0,0.14);
+      display:none;
+    }
+    .navlinks.mobile-open{display:flex;}
+    .navlinks a{padding:12px 0;color:var(--maroon-deep);}
+    .event{grid-template-columns:48px 1fr;gap:18px;margin-bottom:42px;}
+    .event-card{padding:24px 22px;border-radius:12px;}
+    .event-num{width:44px;height:44px;font-size:0.78rem;justify-self:flex-start;}
+  }
+  @media(max-width:700px){
+    .hero{min-height:calc(100vh - 60px);padding:40px 18px 20px;}
+    .hero-bg{
+      background-position:right center;
+      background-size:cover;
+      background-repeat:no-repeat;
+      background-image:
+        linear-gradient(180deg, rgba(30,7,11,0.4) 0%, rgba(46,12,18,0.62) 60%, rgba(30,7,11,0.88) 100%),
+        url('p11.JPG');
+      transform:none;
+    }
+    .hero-content{padding:0 14px;}
+    .hero h1{font-size:calc(2.2rem + 1vw);}
+    .hero .welcome-line{font-size:2rem;}
+    .hero-sub{letter-spacing:0.14em;font-size:0.85rem;}
+    .hero-date{padding:12px 20px;font-size:0.88rem;}
+    .navlinks{display:none;}
+    .navburger{display:block;}
+    .grid{grid-template-columns:repeat(1,1fr);grid-auto-rows:auto;}
+    .grid figure{min-height:200px;}
+    .grid figure img{width:100%;height:100%;object-fit:cover;}
+    .grid figure:nth-child(1), .grid figure:nth-child(4), .grid figure:nth-child(6){grid-column:auto;grid-row:auto;}
+    .story-img{aspect-ratio:auto;min-height:260px;}
+    .story-img img{object-fit:cover;}
+    .count-wrap{flex-direction:column;gap:18px;}
+    .count-box{width:100%;max-width:320px;margin:0 auto;}
+    .rsvp form{max-width:100%;padding:0 10px;}
+    input, select, textarea{font-size:0.95rem;}
+    footer{padding:60px 5vw 36px;}
+    footer .contacts{flex-direction:column;gap:16px;}
+    .opening-frame{padding:14px;}
+    .opening-frame .frame-svg{width:320px;height:180px;}
+  }
+
+  /* ---------- COUNTDOWN ---------- */
+  .countdown{
+    background:var(--ivory);
+    text-align:center;
+  }
+  .count-wrap{
+    display:flex;justify-content:center;gap:22px;flex-wrap:wrap;max-width:750px;margin:0 auto;
+  }
+  .count-box{
+    width:130px;padding:28px 12px;
+    border:1px solid rgba(198,161,91,0.3);
+    background:#fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(94,27,37,0.05);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .count-box:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+  }
+  .count-box .num{
+    font-family:'Cormorant Garamond',serif;
+    font-size:3rem;
+    color:var(--maroon-deep);
+    font-style:italic;
+    line-height: 1;
+    font-weight: 600;
+  }
+  .count-box .lab{
+    font-family:'Marcellus',serif;
+    font-size:0.7rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-top:8px;
+  }
+
+  /* ---------- RSVP ---------- */
+  .rsvp{
+    background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+    color:#fff;
+    text-align:center;
+  }
+  .rsvp .section-head h2{color:#fff;}
+  .rsvp .section-head p{color:var(--gold-soft);}
+  form{max-width:580px;margin:0 auto;display:grid;gap:20px;text-align:left;}
+  .field{display:flex;flex-direction:column;gap:8px;}
+  label{font-family:'Marcellus',serif;font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold-soft);}
+  input, select, textarea{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.25);
+    padding:16px 18px;
+    color:#fff;
+    font-family:'Poppins',sans-serif;
+    font-weight:300;
+    font-size:0.95rem;
+    border-radius:8px;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.1);
+  }
+  select option {
+    background: var(--maroon-deep);
+    color: #fff;
+  }
+  textarea{resize:vertical;min-height:100px;}
+  input::placeholder, textarea::placeholder{color:rgba(255,255,255,0.45);}
+  
+  .submit-btn{
+    margin-top:10px;
+    background: var(--gold-gradient);
+    background-size: 200% auto;
+    color:var(--maroon-deep);
+    font-weight: 600;
+    border:none;
+    padding:18px;
+    font-family:'Marcellus',serif;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    font-size:0.85rem;
+    cursor:pointer;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    transition: all 0.4s ease;
+  }
+  .submit-btn:hover{
+    background-position: right center;
+    box-shadow: 0 10px 30px rgba(198,161,91,0.4);
+    transform: translateY(-2px);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--maroon-deep);
+    color:var(--gold-soft);
+    text-align:center;
+    padding:80px 6vw 36px;
+    position: relative;
+    border-top: 1px solid rgba(198,161,91,0.2);
+  }
+  footer h2{color:#fff;font-style:italic;font-size:2.5rem;margin-bottom:12px;}
+  footer .contacts{
+    display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin:32px 0;
+    font-family:'Marcellus',serif;font-size:0.88rem;letter-spacing:0.08em;
+  }
+  footer .fine{margin-top:40px;font-size:0.75rem;color:rgba(228,210,168,0.5);letter-spacing:0.08em;}
+
+  .reveal{opacity:0;transform:translateY(35px);transition:opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);}
+  .reveal.show{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .hero-bg{animation:none;}
+    .scrolldown{animation:none;}
+    .reveal{transition:none;opacity:1;transform:none;}
+  }
+
+  /* ---------- OPENING OVERLAY ---------- */
+  #opening-overlay{
+    position:fixed;inset:0;
+    background:radial-gradient(circle at center, rgba(62,15,23,0.95) 0%, rgba(15,4,6,0.98) 100%);
+    display:flex;align-items:center;justify-content:center;z-index:9999;
+    transition:opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), visibility 1.1s ease;
+  }
+  #opening-overlay[aria-hidden="true"]{opacity:0;visibility:hidden;pointer-events:none;}
+  #opening-center{display:flex;flex-direction:column;align-items:center;gap:20px}
+  
+  #opening-letter{
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(10px);
+    border:1px solid rgba(198,161,91,0.6);
+    color:var(--gold-light);
+    font-family:'Cormorant Garamond', serif;
+    font-size:3.8rem;
+    padding:40px 60px;
+    border-radius:16px;
+    cursor:pointer;
+    box-shadow:0 20px 60px rgba(0,0,0,0.6), inset 0 0 20px rgba(198,161,91,0.15);
+    transition:all .5s cubic-bezier(.2,.8,.2,1);
+  }
+  #opening-letter:active,#opening-letter:focus{transform:scale(.98);outline:none}
+  #opening-letter:hover{
+    transform:translateY(-6px) scale(1.03);
+    border-color: var(--gold);
+    box-shadow:0 30px 80px rgba(198,161,91,0.3), inset 0 0 30px rgba(198,161,91,0.25);
+  }
+  #opening-sub{
+    color:var(--gold-soft);
+    letter-spacing:0.3em;
+    font-family:'Marcellus',serif;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+  }
+
+  body.no-scroll{overflow:hidden}
+
+  /* ---------- PREMIUM AUDIO CONTROL ---------- */
+  #audio-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(30, 7, 11, 0.75);
+    border: 1px solid rgba(198, 161, 91, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 9998;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    transition: all 0.4s ease;
+    outline: none;
+  }
+
+  #audio-btn:hover {
+    transform: scale(1.1);
+    border-color: var(--gold);
+    box-shadow: 0 10px 30px rgba(198, 161, 91, 0.4);
+    background: rgba(62, 15, 23, 0.9);
+  }
+
+  #audio-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+    transition: transform 0.3s ease;
+  }
+
+  #now-playing-popup {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 9998;
+    background: rgba(15, 4, 6, 0.9);
+    color: #F4E5BE;
+    border: 1px solid rgba(198, 161, 91, 0.6);
+    border-radius: 16px;
+    padding: 12px 18px;
+    font-family: 'Marcellus', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    pointer-events: none;
+  }
+
+  #now-playing-popup.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  #rsvp-feedback-popup {
+    position: fixed;
+    top: 18%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    max-width: min(90vw, 420px);
+    padding: 20px 24px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(96, 24, 49, 0.96), rgba(34, 6, 16, 0.95));
+    border: 1px solid rgba(255, 213, 138, 0.45);
+    color: #fbe8c8;
+    font-family: 'Marcellus', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transform-origin: top center;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    z-index: 10001;
+    pointer-events: none;
+  }
+
+  #rsvp-feedback-popup.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+  }
+
+  .opening-frame{position:relative;display:flex;align-items:center;justify-content:center;padding:18px}
+  .opening-frame .frame-svg{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:380px;height:220px;opacity:0.8;pointer-events:none
+  }
+</style>
+</head>
+<body>
+
+  <!-- Floating Petals Canvas -->
+  <canvas id="petal-canvas"></canvas>
+
+  <!-- Opening overlay -->
+  <div id="opening-overlay" aria-hidden="false">
+    <div id="opening-center">
+      <div class="opening-frame">
+        <svg class="frame-svg" viewBox="0 0 220 140" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="2" y="2" width="216" height="136" rx="12" ry="12" fill="none" stroke="url(#gold-grad)" stroke-width="2"/>
+          <defs>
+            <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#C6A15B" />
+              <stop offset="50%" stop-color="#F4E5BE" />
+              <stop offset="100%" stop-color="#AA771C" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <button id="opening-letter" aria-label="Open invitation">S <span class="amp" style="font-family:'Great Vibes',cursive; color:var(--gold-soft);">&</span> P</button>
+      </div>
+      <div id="opening-sub">Tap to open </div>
+      <div id="opening-sub">Ek Naye Rishte Ki Shuruaat, Dekhiye Zara</div>
+    </div>
+  </div>
+
+  <!-- Audio -->
+  <audio id="wedding-audio" preload="auto"></audio>
+
+  <div id="now-playing-popup" role="status" aria-live="polite"></div>
+  <div id="rsvp-feedback-popup" role="status" aria-live="polite"></div>
+
+  <!-- Premium Floating Mute/Unmute Button -->
+  <button id="audio-btn" aria-label="Toggle Audio" style="display:none;">
+    <!-- Sound On Icon -->
+    <svg id="icon-sound-on" viewBox="0 0 24 24">
+      <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+    </svg>
+    <!-- Mute Icon -->
+    <svg id="icon-sound-off" viewBox="0 0 24 24" style="display:none;">
+      <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+    </svg>
+  </button>
+
+<!-- ================= NAV ================= -->
+<nav id="nav">
+  <div class="brand">S <em>&</em> P</div>
+  <div class="navlinks">
+    <a href="#story">Our Story</a>
+    <a href="#events">Events</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#rsvp">RSVP</a>
+  </div>
+  <button class="navburger">&#9776;</button>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="welcome-line">Welcome to Parekh Family</span>
+    <div class="eyebrow">Together with their families</div>
+    <h1>Shreya <span class="amp">&</span> Parth</h1>
+    <div class="hero-sub">Celebrate the Beginning of Forever</div>
+    <div class="hero-date">29 . 01 . 2027 &nbsp;—&nbsp; Bardoli, Gujarat</div>
+  </div>
+  <div class="scrolldown" onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">&#8595;</div>
+</header>
+
+<!-- ================= OUR STORY ================= -->
+<section class="story" id="story">
+  <div class="story-wrap">
+    <div class="story-img reveal">
+      <img id="story-photo" src="p12.JPG" alt="Shreya and Parth">
+    </div>
+    <div class="story-text reveal">
+      <div class="eyebrow">Our Story</div>
+      <h2>A love written<br>long before the wedding</h2>
+      <p>What began as a chance meeting has grown into a lifetime promise. Shreya and Parth invite you to celebrate the beginning of their forever — three days of colour, laughter, and tradition, surrounded by the people they love most.</p>
+      <p>We can't wait to share this chapter with you. Come dressed in your festive best, and bring your dancing shoes.</p>
+      <div class="signature-line">— With love, Shreya & Parth</div>
+    </div>
+  </div>
+</section>
+
+<div class="ornament">
+  <div class="rule"></div>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 21s-8-5.4-8-11.2C4 6 6.5 4 9 4c1.5 0 2.6.8 3 2 .4-1.2 1.5-2 3-2 2.5 0 5 2 5 5.8C20 15.6 12 21 12 21z"/></svg>
+  <div class="rule"></div>
+</div>
+
+<!-- ================= EVENTS TIMELINE ================= -->
+<section class="events" id="events">
+  <div class="section-head reveal">
+    <div class="eyebrow gold-shimmer">Wedding Festivities</div>
+    <h2>Three Days of Celebration</h2>
+    <p>Each ceremony carries its own tradition — here's everything you need to know before you arrive.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="event reveal">
+      <div class="event-spacer"></div>
+      <div class="event-num">01</div>
+      <div class="event-card">
+        <div class="event-meta">28 jan 2027 · 10:00 AM</div>
+        <h3> Ganesh Pooja (Dev Diwali)</h3>
+        <p>"Beginning my sister's wedding journey on Dev Diwali with the divine blessings of Lord Ganesha."<br>Venue: Shaligram Recidency,Bardoli</p>
+      </div>
+    </div>
+
+
+     <div class="timeline">
+    <div class="event reveal">
+      <div class="event-spacer"></div>
+      <div class="event-num">02</div>
+      <div class="event-card">
+        <div class="event-meta">28 jan 2027 · 1:00 pM</div>
+        <h3>Haldi Ceremony</h3>
+        <p>A joyful morning of turmeric, laughter, and family blessings.<br>Venue: Shaligram Recidency,Bardoli</p>
+      </div>
+    </div>
+
+     <div class="event reveal">
+      <div class="event-spacer"></div>
+      <div class="event-num">03</div>
+      <div class="event-card">
+        <div class="event-meta">28 jan 2027 · 4:00 PM</div>
+        <h3>Mama’s Mosalu & Blessings</h3>
+        <p>Welcoming our dear Mama and maternal family as they bring warmth, love, and sweet blessings .<br>Venue: Shaligram Recidency,Bardoli</p>
+      </div>
+    </div>
+
+    <div class="event reveal">
+      <div class="event-spacer"></div>
+      <div class="event-num">03</div>
+      <div class="event-card">
+        <div class="event-meta">28 jan 2027 · 7:00 PM</div>
+        <h3>Mehendi & DJ Musical Night</h3>
+        <p>Intricate henna, live music, and a night of dance performances.<br>Venue: Shaligram Recidency,Bardoli</p>
+      </div>
+    </div>
+
+    <div class="event reveal">
+      <div class="event-spacer"></div>
+      <div class="event-num">04</div>
+      <div class="event-card">
+        <div class="event-meta">29 jan 2027 · 6:30 PM</div>
+        <h3>Wedding Ceremony</h3>
+        <p>The sacred pheras under a candlelit mandap.<br>Venue: Kedareshwar Mahadev Temple, Bardoli</p>
+      </div>
+    </div>
+
+
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery" id="gallery">
+  <div class="section-head reveal">
+    <div class="eyebrow">Moments</div>
+    <h2>Our Gallery</h2>
+    <p>A few favourites from our journey together. Replace these with your own photos any time.</p>
+  </div>
+  <div class="grid reveal">
+    <figure><img id="photo-1" src="p1.JPG" alt="Photo 1"></figure>
+    <figure><img id="photo-2" src="p2.JPG" alt="Photo 2"></figure>
+    <figure><img id="photo-3" src="p3.JPG" alt="Photo 3"></figure>
+    <figure><img id="photo-4" src="p4.JPG" alt="Photo 4"></figure>
+    <figure><img id="photo-5" src="p5.JPG" alt="Photo 5"></figure>
+    <figure><img id="photo-6" src="p6.JPG" alt="Photo 6"></figure>
+  </div>
+</section>
+
+<!-- ================= COUNTDOWN ================= -->
+<section class="countdown">
+  <div class="section-head reveal">
+    <div class="eyebrow">Save The Date</div>
+    <h2>Counting down to forever</h2>
+  </div>
+  <div class="count-wrap reveal">
+    <div class="count-box"><div class="num" id="cd-days">00</div><div class="lab">Days</div></div>
+    <div class="count-box"><div class="num" id="cd-hours">00</div><div class="lab">Hours</div></div>
+    <div class="count-box"><div class="num" id="cd-mins">00</div><div class="lab">Minutes</div></div>
+    <div class="count-box"><div class="num" id="cd-secs">00</div><div class="lab">Seconds</div></div>
+  </div>
+</section>
+
+<!-- ================= RSVP ================= -->
+<section class="rsvp" id="rsvp">
+  <div class="section-head reveal">
+    <div class="eyebrow gold-shimmer">Kindly Respond</div>
+    <h2>RSVP</h2>
+    <p>Please let us know if you'll be joining the celebration by 29th January 2027.</p>
+  </div>
+
+  <form action="https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec" method="POST" id="rsvp-form" class="reveal">
+    <input type="hidden" name="timestamp" value="">
+    <div class="field">
+      <label>Full Name</label>
+      <input type="text" name="name" placeholder="Your name" required>
+    </div>
+    <div class="field">
+      <label>Email or Phone</label>
+      <input type="text" name="contact" placeholder="How can we reach you?" required>
+    </div>
+    <div class="field">
+      <label>Will you attend?</label>
+      <select name="attending">
+        <option>Joyfully accepts</option>
+        <option>Regretfully declines</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Number of Guests</label>
+      <input type="number" name="guests" min="1" max="6" value="1">
+    </div>
+    <div class="field">
+      <label>Message for the couple (optional)</label>
+      <textarea name="message" placeholder="Leave your wishes..."></textarea>
+    </div>
+    <button type="submit" class="submit-btn">Send RSVP</button>
+  </form>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="eyebrow gold-shimmer">Thank You</div>
+  <h2>Shreya & Parth</h2>
+  <p style="max-width:480px;margin:0 auto;font-size:0.95rem;line-height:1.9;">We can't wait to celebrate this beautiful beginning with you by our side.</p>
+  <div class="contacts">
+    <span>&#128222; +91 98765 43210</span>
+    <span>&#9993; Shreyaweds.Parth@email.com</span>
+  </div>
+  <div class="fine">Made with love for our family & friends · 2027</div>
+</footer>
+
+<script>
+  // Nav background on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', ()=>{
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Reveal on scroll animation
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); } });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // ---- COUNTDOWN ----
+  const weddingDate = new Date('2027-01-29T18:30:00');
+  function updateCountdown(){
+    const now = new Date();
+    let diff = weddingDate - now;
+    if(diff < 0) diff = 0;
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff / (1000*60*60)) % 24);
+    const mins = Math.floor((diff / (1000*60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+    document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ---- OPENING OVERLAY & AUDIO PLAYLIST ----
+  const overlay = document.getElementById('opening-overlay');
+  const openingLetter = document.getElementById('opening-letter');
+  const audio = document.getElementById('wedding-audio');
+  const audioBtn = document.getElementById('audio-btn');
+  const iconSoundOn = document.getElementById('icon-sound-on');
+  const iconSoundOff = document.getElementById('icon-sound-off');
+  const nowPlayingPopup = document.getElementById('now-playing-popup');
+  const rsvpFeedbackPopup = document.getElementById('rsvp-feedback-popup');
+  let rsvpPopupTimeout = null;
+
+  document.body.classList.add('no-scroll');
+
+  function updateAudioIcons() {
+    if (audioManager.getMuted() || audio.paused) {
+      iconSoundOn.style.display = 'none';
+      iconSoundOff.style.display = 'block';
+    } else {
+      iconSoundOn.style.display = 'block';
+      iconSoundOff.style.display = 'none';
+    }
+  }
+
+  function showRSVPPopup(message) {
+    if (!rsvpFeedbackPopup) return;
+    rsvpFeedbackPopup.textContent = message;
+    rsvpFeedbackPopup.classList.add('show');
+    window.clearTimeout(rsvpPopupTimeout);
+    rsvpPopupTimeout = window.setTimeout(() => {
+      rsvpFeedbackPopup.classList.remove('show');
+    }, 7500);
+  }
+
+  const audioManager = (function() {
+    const songFolder = './';
+    const songFiles = [
+      'wed song 1.mp3',
+      'wed song 2.mp3',
+      'wed song 3.mp3',
+      'wed song 4.mp3'
+    ];
+    const songExtension = '.mp3';
+    const fadeDuration = 1500;
+    const defaultVolume = 0.35;
+    const storageKeys = {
+      lastSongIndex: 'wedding_last_song_index',
+      muted: 'wedding_music_muted'
+    };
+    const playlist = [];
+    let currentTrackIndex = 0;
+    let isMuted = false;
+    let fadeInterval = null;
+    let initialized = false;
+    let errorRetryCount = 0;
+
+    function loadPlaylist() {
+      playlist.push(...songFiles);
+    }
+
+    function getStoredSongIndex() {
+      const stored = localStorage.getItem(storageKeys.lastSongIndex);
+      if (stored === null) return null;
+      const index = parseInt(stored, 10);
+      return Number.isInteger(index) && index >= 0 && index < playlist.length ? index : null;
+    }
+
+    function getStoredMuted() {
+      return localStorage.getItem(storageKeys.muted) === 'true';
+    }
+
+    function storeSongIndex(index) {
+      localStorage.setItem(storageKeys.lastSongIndex, String(index));
+    }
+
+    function storeMuted(value) {
+      localStorage.setItem(storageKeys.muted, value ? 'true' : 'false');
+    }
+
+    function calculateNextIndex(lastIndex) {
+      return lastIndex === null ? 0 : (lastIndex + 1) % playlist.length;
+    }
+
+    function showNowPlaying(customMessage) {
+      if (!nowPlayingPopup) return;
+      const fileName = playlist[currentTrackIndex]
+        .split('/')
+        .pop()
+        .replace(songExtension, '');
+      nowPlayingPopup.textContent = customMessage || `🎵 Now Playing: ${fileName}`;
+      nowPlayingPopup.classList.add('show');
+      window.clearTimeout(nowPlayingPopup.hideTimeout);
+      nowPlayingPopup.hideTimeout = window.setTimeout(() => {
+        nowPlayingPopup.classList.remove('show');
+      }, 5000);
+    }
+
+    function setSource(index) {
+      if (!playlist.length) return;
+      currentTrackIndex = index % playlist.length;
+      const track = playlist[currentTrackIndex];
+      audio.src = `${songFolder}${encodeURIComponent(track)}`;
+      audio.load();
+    }
+
+    function fadeVolume(targetVolume, callback) {
+      if (fadeInterval) {
+        clearInterval(fadeInterval);
+      }
+      const startVolume = audio.volume;
+      const steps = Math.max(1, Math.round(fadeDuration / 50));
+      const delta = (targetVolume - startVolume) / steps;
+      let stepCount = 0;
+
+      fadeInterval = setInterval(() => {
+        stepCount += 1;
+        audio.volume = Math.max(0, Math.min(1, audio.volume + delta));
+        if (stepCount >= steps) {
+          clearInterval(fadeInterval);
+          fadeInterval = null;
+          audio.volume = targetVolume;
+          if (callback) callback();
+        }
+      }, 50);
+    }
+
+    function playSong(withFade = true) {
+      if (!audio.src) {
+        setSource(currentTrackIndex);
+      }
+      if (isMuted) {
+        audio.volume = 0;
+        audio.pause();
+        return;
+      }
+      audio.play().catch(() => {
+        showNowPlaying('🎵 Tap the audio icon to start playback.');
+      });
+      if (withFade) {
+        audio.volume = 0;
+        fadeVolume(defaultVolume);
+      } else {
+        audio.volume = defaultVolume;
+      }
+      updateAudioIcons();
+    }
+
+    function skipToNext(suppressPlay = false) {
+      currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+      setSource(currentTrackIndex);
+      if (!isMuted && !suppressPlay) {
+        playSong();
+      }
+    }
+
+    function fadeOutAnd(callback) {
+      fadeVolume(0, () => {
+        if (callback) callback();
+      });
+    }
+
+    function handleTrackEnd() {
+      fadeOutAnd(() => skipToNext());
+    }
+
+    function handleTrackLoaded() {
+      errorRetryCount = 0;
+      storeSongIndex(currentTrackIndex);
+      showNowPlaying();
+    }
+
+    function handleTrackError() {
+      errorRetryCount += 1;
+      if (errorRetryCount < playlist.length) {
+        skipToNext(true);
+      } else {
+        showNowPlaying('⚠️ Unable to load audio files. Check filenames and location.');
+      }
+    }
+
+    function init() {
+      if (initialized) return;
+      loadPlaylist();
+      const storedIndex = getStoredSongIndex();
+      currentTrackIndex = calculateNextIndex(storedIndex);
+      isMuted = getStoredMuted();
+      setSource(currentTrackIndex);
+      audio.volume = isMuted ? 0 : defaultVolume;
+      audio.loop = false;
+      audio.addEventListener('ended', handleTrackEnd);
+      audio.addEventListener('error', handleTrackError);
+      audio.addEventListener('loadeddata', handleTrackLoaded);
+      initialized = true;
+    }
+
+    function setMuted(value) {
+      isMuted = value;
+      storeMuted(value);
+      if (value) {
+        fadeOutAnd(() => {
+          audio.pause();
+        });
+      } else {
+        if (!audio.src) setSource(currentTrackIndex);
+        audio.play().catch(() => {});
+        fadeVolume(defaultVolume);
+      }
+      updateAudioIcons();
+    }
+
+    function getMuted() {
+      return isMuted;
+    }
+
+    return {
+      init,
+      playCurrentSong: () => playSong(true),
+      skipToNext,
+      setMuted,
+      getMuted
+    };
+  })();
+
+  function revealSite() {
+    audioManager.init();
+    if (!audioManager.getMuted()) {
+      audioManager.playCurrentSong();
+    }
+
+    overlay.setAttribute('aria-hidden','true');
+    audioBtn.style.display = 'flex';
+
+    setTimeout(()=>{
+      overlay.style.display = 'none';
+      document.body.classList.remove('no-scroll');
+    }, 1100);
+  }
+
+  openingLetter.addEventListener('click', revealSite);
+  openingLetter.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); revealSite(); } });
+
+  const navBurger = document.querySelector('.navburger');
+  const navLinks = document.querySelector('.navlinks');
+  navBurger.addEventListener('click', ()=>{
+    const open = navLinks.classList.toggle('mobile-open');
+    navBurger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  audioBtn.addEventListener('click', ()=>{
+    if (audioManager.getMuted()) {
+      audioManager.setMuted(false);
+      audioManager.playCurrentSong();
+    } else if (audio.paused) {
+      audioManager.playCurrentSong();
+    } else {
+      audioManager.setMuted(true);
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!navLinks.contains(event.target) && !navBurger.contains(event.target)) {
+      navLinks.classList.remove('mobile-open');
+      navBurger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // ---- RSVP SUBMISSION ----
+  const RSVP_SUBMIT_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
+  const rsvpForm = document.getElementById('rsvp-form');
+  if (rsvpForm) {
+    rsvpForm.action = RSVP_SUBMIT_URL;
+    let rsvpSubmitInProgress = false;
+    rsvpForm.addEventListener('submit', (event) => {
+      if (rsvpSubmitInProgress) return;
+      event.preventDefault();
+      const timestampInput = rsvpForm.querySelector('input[name="timestamp"]');
+      if (timestampInput) {
+        timestampInput.value = new Date().toISOString();
+      }
+
+      if (RSVP_SUBMIT_URL.includes('YOUR_SCRIPT_ID')) {
+        showRSVPPopup('Dhanyavaad! Aapka RSVP ham tak pahunch gaya hai. Hum aapki mohabbat aur sahyog ke liye bahut abhaari hain.');
+        return;
+      }
+
+      showRSVPPopup('Shukriya! Aapka RSVP mil gaya hai. Hum bahut khush hain ki aap hamare saath is khushi ke pal mein shamil ho rahe hain.');
+      rsvpSubmitInProgress = true;
+      setTimeout(() => rsvpForm.submit(), 300);
+    });
+  }
+
+  // ---- CANVAS FLOATING PETALS ANIMATION ----
+  const canvas = document.getElementById('petal-canvas');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  const petals = Array.from({ length: 25 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 4 + 2,
+    d: Math.random() * 1 + 0.5,
+    opacity: Math.random() * 0.5 + 0.3,
+    tilt: Math.random() * 10,
+    tiltAngle: 0,
+    tiltAngleIncremental: Math.random() * 0.05 + 0.01
+  }));
+
+  function drawPetals() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    petals.forEach(p => {
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(228, 210, 168, ${p.opacity})`;
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2, false);
+      ctx.fill();
+
+      p.y += p.d;
+      p.tiltAngle += p.tiltAngleIncremental;
+      p.x += Math.sin(p.tiltAngle);
+
+      if (p.y > canvas.height) {
+        p.y = -10;
+        p.x = Math.random() * canvas.width;
+      }
+    });
+    requestAnimationFrame(drawPetals);
+  }
+  drawPetals();
+</script>
+
+</body>
+</html>
